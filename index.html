@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DYAMANNASITE — ವೈಯಕ್ತಿಕ ವೆಬ್ಸೈಟ್</title>
+  <meta name="description" content="DYAMANNASITE - ಶಿಕ್ಷಣ, ಬಿಸಿನೆಸ್ ಮತ್ತು ಉದ್ಯೋಗ ಸುದ್ದಿಗಳ ವೈಯಕ್ತಿಕ ಪೋರ್ಟಲ್" />
+  <style>
+    /* --- Basic reset & fonts --- */
+    :root{
+      --primary:#0b74db; /* ನೀಲಿ ಥೀಮ್ */
+      --accent:#045fa3;
+      --muted:#6b7280;
+      --bg:#f4f8fc;
+      --card:#ffffff;
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:system-ui, "Noto Sans Kannada", "Segoe UI", Roboto, sans-serif;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding-bottom:80px;
+    }
+
+    /* --- Header / Nav --- */
+    header{
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      color:white;
+      padding:18px 14px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow:0 2px 8px rgba(11,116,219,0.12);
+    }
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{
+      width:46px;height:46px;border-radius:10px;
+      background:rgba(255,255,255,0.15);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:18px;
+      color:white;
+    }
+    .brand h1{font-size:18px;line-height:1}
+    nav{display:flex;gap:8px;align-items:center}
+    .nav-btn{
+      background:rgba(255,255,255,0.12);
+      color:white;padding:8px 10px;border-radius:9px;text-decoration:none;
+      font-weight:600;font-size:13px;
+    }
+
+    /* --- Hero --- */
+    .container{max-width:980px;margin:18px auto;padding:0 14px;}
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:12px;align-items:center;
+    }
+    @media(min-width:780px){ .hero{grid-template-columns:1fr 360px} }
+    .card{
+      background:var(--card);border-radius:var(--radius);padding:14px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    .hero-left h2{color:var(--primary);font-size:20px;margin-bottom:6px}
+    .hero-left p{color:var(--muted);margin-bottom:10px}
+
+    .profile-pic{
+      width:100%;max-width:320px;height:220px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg,#fff,#f0f6ff);
+      border:1px solid rgba(7,89,166,0.06);
+      overflow:hidden;
+    }
+
+    /* --- sections --- */
+    section{margin-top:14px}
+    .section-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .section-title h3{color:var(--primary);font-size:16px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:720px){ .grid{grid-template-columns:repeat(2,1fr)} }
+
+    .small{
+      font-size:13px;color:var(--muted);
+    }
+    .job-item{display:flex;flex-direction:column;gap:6px}
+    .job-item b{color:#0f172a}
+    .pill{display:inline-block;background:#eef6ff;color:var(--primary);padding:6px 9px;border-radius:999px;font-weight:700;font-size:12px}
+
+    /* --- contact/footer --- */
+    .contact-list{display:flex;flex-direction:column;gap:8px}
+    footer{
+      margin-top:28px;background:linear-gradient(90deg,var(--accent),var(--primary));
+      color:white;padding:14px;border-radius:12px;margin:14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+
+    /* --- buttons --- */
+    .btn{
+      background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:none;font-weight:700;
+      text-decoration:none;display:inline-block;
+    }
+    .ghost{background:transparent;border:1px solid rgba(11,116,219,0.12);color:var(--primary)}
+
+    /* --- simple responsive tweaks --- */
+    .meta{font-size:13px;color:var(--muted)}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{background:#eef2ff;color:var(--accent);padding:6px 8px;border-radius:8px;font-weight:600;font-size:13px}
+
+    /* subtle link styles */
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">DY</div>
+      <div>
+        <div style="font-size:13px;opacity:0.95">DYAMANNASITE</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">ಶಿಕ್ಷಣ · ಬಿಸಿನೆಸ್ · ಉದ್ಯೋಗ</div>
+      </div>
+    </div>
+
+    <nav>
+      <a class="nav-btn" href="#home">ಮುಕುಟ</a>
+      <a class="nav-btn" href="#about">ಬಗೆಗೆ</a>
+      <a class="nav-btn" href="#jobs">ಉದ್ಯೋಗ</a>
+      <a class="nav-btn" href="#education">ಶಿಕ್ಷಣ</a>
+      <a class="nav-btn" href="#business">ವ್ಯವಹಾರ</a>
+      <a class="nav-btn" href="#contact">ಸಂಪರ್ಕ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="card hero-left">
+        <h2>ನಮಸ್ಕಾರ! ನಾನು ದ್ಯಾಮಣ್ಣ</h2>
+        <p class="small">DYAMANNASITE — ನಿನ್ನಿಗೆ ಶಿಕ್ಷಣ, ವ್ಯವಹಾರ ಸಲಹೆ ಮತ್ತು ಉದ್ಯೋಗದ ನವೀಕೃತ ಮಾಹಿತಿಯನ್ನು ನೀಡುವ ವೈಯಕ್ತಿಕ ಪೋರ್ಟಲ್.</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <a class="btn" href="#contact">ಸಂಪರ್ಕಿಸಿ</a>
+          <a class="btn ghost" href="#jobs">ಇತ್ತೀಚಿನ ಉದ್ಯೋಗ</a>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="section-title"><h3>Quick Bio</h3></div>
+          <p class="small">ಸ್ಥಳ: ಕರ್ನಾಟಕ · ಆಸಕ್ತಿ: ವೆಬ್ ಡೆವಲಪ್, ಸ್ಮಾಲ್ ಬಿಸಿನೆಸ್, ಟ್ಯೂಷನ್ ಗೈಡ್</p>
+          <div style="margin-top:10px" class="skills">
+            <span class="skill">Web Dev</span>
+            <span class="skill">Business Ideas</span>
+            <span class="skill">Career Tips</span>
+            <span class="skill">Kannada Content</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card profile-pic" aria-hidden="true">
+        <!-- Placeholder SVG profile -->
+        <svg width="180" height="160" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+          <rect width="180" height="160" rx="12" fill="#eaf4ff"/>
+          <circle cx="90" cy="50" r="30" fill="#cfe9ff"/>
+          <rect x="35" y="92" width="110" height="50" rx="8" fill="#dff0ff"/>
+          <text x="90" y="128" text-anchor="middle" font-size="12" fill="#045fa3" font-family="sans-serif">DYAMANNASITE</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="card">
+        <div class="section-title"><h3>🙋‍♂️ ನನ್ನ ಬಗ್ಗೆ</h3></div>
+        <p class="small">ನಾನು ದ್ಯಾಮಣ್ಣ — ಶಿಕ್ಷಣ ಮತ್ತು ಉದ್ಯೋಗ ಕ್ಷೇತ್ರದಲ್ಲಿ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಿ ಕನ್ನಡಿಗರಿಗೆ ಸರಳವಾಗಿ ಒದಗಿಸುವ ಪ್ರಯತ್ನ ಮಾಡುತ್ತಿದ್ದೇನೆ. ಈ ಸೈಟ್‌ನಲ್ಲಿ ನೀವು ಟ್ಯೂಟೋರಿಯಲ್, ಉದ್ಯೋಗ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಸಣ್ಣ-ಮಧ್ಯಮ ವ್ಯವಹಾರ ಸಲಹೆಗಳನ್ನು ಕಾಣಬಹುದು.</p>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="#education">ಶಿಕ್ಷಣ</a>
+          <a class="btn ghost" href="#business">ವ್ಯವಹಾರ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS -->
+    <section id="jobs">
+      <div class="section-title"><h3>📰 ಇತ್ತೀಚಿನ ಉದ್ಯೋಗ</h3></div>
+      <div class="grid">
+        <div class="card job-item">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="pill">ಕರ್ನಾಟಕ ಸರ್ಕಾರಿ</div>
+            </div>
+            <div class="meta">Update: 01 Nov 2025</div>
+          </div>
+          <div>
+            <b>ಕ್ಯಾಂಪಸ್ ನೇಮಕಾತಿ — ಪ್ರಾಥಮಿಕ ಶಿಕ್ಷಕ</b>
+            <div class="small">ಅರ್ಜಿ ತೆರೆಯಲಾಗಿದೆ. ಎಲ್ಲ ವಿವರಗಳು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.</div>
+            <div style="margin-top:8px"><a href="#" class="btn">ವಿವರ ನೋಡಿ</a></div>
+          </div>
+        </div>
+
+        <div class="card job-item">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div class="pill">ಪಬ್ಲಿಕ್ ಸರ್ಕಾರಿ</div></div>
+            <div class="meta">Update: 28 Oct 2025</div>
+          </div>
+          <div>
+            <b>ಬ್ಯಾಕ್ಅಪ್ ಆಪ್‌ಲಿಕೇಶನ್ — ಬ್ಯಾಂಕ್ ಗ್ರೀಡ್</b>
+            <div class="small">ಅರ್ಜಿ ಮುಕ್ತಾಯ ದಿನಾಂಕ ಹತ್ತಿರವಾಗಿದೆ — ತಕ್ಷಣ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.</div>
+            <div style="margin-top:8px"><a href="#" class="btn ghost">ಅರ್ಜಿ ಲಿಂಕ್</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-title"><h3>🎓 ಶಿಕ್ಷಣ / resources</h3></div>
+      <div class="grid">
+        <div class="card">
+          <b>PUC / Degree ಟಿಪ್ಸ್</b>
+          <p class="small">ಪ್ರತ್ಯೇಕ ವಿಷಯಗಳ ಶೀರ್ಷಿಕೆೊಂದಿಗೆ ಕ್ವಿಕ್ ರಿವ್ಯು — ಗಣಿತ, ಭೌತಶಾಸ್ತ್ರ, ಇತಿಹಾಸ ಮುಂತಾದವು.</p>
+          <div style="margin-top:10px"><a class="btn" href="#">Study Guides</a></div>
+        </div>
+
+        <div class="card">
+          <b>Online Classes</b>
+          <p class="small">ಲಘು-ಕೋರ್ಸ್: ವೆಬ್ ಡೆವಲಪ್, MSME ಆರಂಭಿಸಲು free resources ಸೇರಿಸಲಾಗಿದೆ.</p>
+          <div style="margin-top:10px"><a class="btn ghost" href="#">Join Now</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section id="business">
+      <div class="section-title"><h3>💼 ಸ್ಮಾಲ್ ಬಿಸಿನೆಸ್ ಸಲಹೆಗಳು</h3></div>
+      <div class="card">
+        <b>Local Business Ideas</b>
+        <p class="small">ಟ್ಯೂಷನ್ ಸೆಂಟರ್, ಹೋಮ್-ಮೇಡ್ ಫುಡ್, ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ ಮಾರುಕಟ್ಟೆ — ಹೇಗೆ ಆರಂಭಿಸಬೇಕು ಎಂಬ ಸರಳ ಮಾರ್ಗಸೂಚಿಗಳು.</p>
+        <div style="margin-top:10px"><a class="btn" href="#contact">Consult With Me</a></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title"><h3>📞 ಸಂಪರ್ಕ</h3></div>
+      <div class="grid">
+        <div class="card contact-list">
+          <div><b>ಇಮೇಲ್:</b> <a href="mailto:dyamanna@example.com">dyamanna@example.com</a></div>
+          <div><b>ಫೋನ್:</b> <a href="tel:+919876543210">+91 98765 43210</a></div>
+          <div><b>Instagram:</b> <a href="#" target="_blank">@dyamannasite</a></div>
+          <div class="small">ನಿಮ್ಮ ಪ್ರಶ್ನೆ/ಕೋಚ್‌ಗಾಗಿ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ "ಸಂಪರ್ಕಿಸಿ" ಬಟನ್ ಒತ್ತಿ.</div>
+        </div>
+
+        <div class="card">
+          <b>ಸಂಪರ್ಕ ಫಾರ್ಮ್</b>
+          <form id="contactForm" style="display:flex;flex-direction:column;gap:8px;">
+            <input name="name" placeholder="ಹೆಸರು" required style="padding:10px;border-radius:8px;border:1px solid #e6eefc" />
+            <input name="email" placeholder="ಇಮೇಲ್" type="email" required style="padding:10px;border-radius:8px;border:1px solid #e6eefc" />
+            <textarea name="message" placeholder="ಸಂದೇಶ" rows="4" style="padding:10px;border-radius:8px;border:1px solid #e6eefc"></textarea>
+            <button class="btn" type="submit">ಪತ್ರಿಕೆಯನ್ನು ಕಳುಹಿಸು</button>
+            <div id="formMsg" class="small" aria-live="polite" style="display:none;margin-top:6px"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© <strong>DYAMANNASITE</strong> 2025</div>
+    <div class="small">Designed for mobile-first. Built with simple HTML/CSS.</div>
+  </footer>
+
+  <script>
+    // Simple contact form handler (works offline: shows message only)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = this.name.value || 'ಅಭಿಮಾನಿ';
+      var msgEl = document.getElementById('formMsg');
+      msgEl.style.display = 'block';
+      msgEl.textContent = 'ಧನ್ಯವಾದಗಳು ' + name + '! ನಿಮ್ಮ ಸಂದೇಶ ನಮಗೆ ಸಿಕ್ಕಿದೆ. (ಈ ತಕ್ಸ ಎಡಿಟರ್-ಆಫ್‌ಲೈನ್ ಮಾದರಿಯಾಗಿದೆ.)';
+      // clear form
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
